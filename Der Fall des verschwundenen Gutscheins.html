@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Der Fall des verschwundenen Gutscheins</title>
+<meta name="claude:search" content="Ein Escape-Room-Rätselspiel im Stil von Professor Layton mit 16 Stationen. Wer ein Rätsel löst, erhält einen Buchstaben oder eine Ziffer, am Ende ergibt sich ein Gutscheincode. Pergament-Optik mit Hut-Symbol, Hinweisen, Lösungsprüfung und einer Rahmenhandlung um einen maskierten Gentleman.">
+<style>
+:root{--bg:#f1e4c8;--card:#fbf3e0;--ink:#3b2a1a;--acc:#8a2b2b;--onacc:#fff;--line:#c9b38a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1812;--card:#2a2118;--ink:#efe3cc;--acc:#d9a05b;--onacc:#1f1812;--line:#5a4631}}
+:root[data-theme="dark"]{--bg:#1f1812;--card:#2a2118;--ink:#efe3cc;--acc:#d9a05b;--onacc:#1f1812;--line:#5a4631}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif;min-height:100%}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;text-align:center;margin:8px 0 2px}
+.sub{text-align:center;font-style:italic;opacity:.8;margin:0 0 14px;font-size:.9rem}
+.row{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:14px}
+.row span{border:1px solid var(--line);border-radius:6px;text-align:center;padding:4px 0;font:700 1.05rem ui-monospace,Menlo,monospace;opacity:.55}
+.row span.on{opacity:1;background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px}
+.loc{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 6px}
+.q{margin:0 0 12px;white-space:pre-line}
+.st{font-style:italic;border-left:3px solid var(--acc);padding-left:10px;margin:0 0 14px;opacity:.92}
+input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;padding:10px 14px;margin:10px 8px 0 0;border:0;border-radius:8px;background:var(--acc);color:var(--onacc);cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{margin:10px 0 0;min-height:1.4em}
+.big{font:700 1.5rem ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.12em;padding:14px;border:2px dashed var(--acc);border-radius:10px;margin:12px 0;word-break:break-all}
+.rs{display:block;margin:16px auto 0;font-size:.8rem;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<h1>🎩 Der Fall des verschwundenen Gutscheins</h1>
+<p class="sub">Ein Rätsel im Stil von Professor Layton</p>
+<div id="a"></div>
+<button class="alt rs" id="rs">Von vorn beginnen</button>
+</main>
+<script>
+const CODE=atob('QzBTRE01OU5TS1RNSFlQNw==');
+const P=[
+['Die Bibliothek','Layton blättert in einem alten Buch und findet eine Zahlenreihe:\n2, 4, 8, 16, ?','Jede Zahl ist das Doppelte der vorherigen.',['32']],
+['Die Teestube','Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?','Man faltet mich auf dem Reisetisch auseinander.',['landkarte','karte']],
+['Der Uhrturm','Ein Vater und sein Sohn sind zusammen 50 Jahre alt. Der Vater ist viermal so alt wie der Sohn. Wie alt ist der Sohn?','Sohn + 4 × Sohn = 50.',['10','zehn']],
+['Der Hafen','Je mehr man davon nimmt, desto mehr lässt man zurück. Was ist es?','Man hinterlässt sie am Strand.',['schritte','schritt','fussspuren','fussabdruecke']],
+['Das Gewächshaus','Was gehört dir, wird aber viel öfter von anderen benutzt als von dir?','Du hörst es, wenn dich jemand ruft.',['name','dername']],
+['Das Observatorium','Welche Zahl kommt als Nächstes?\n1, 1, 2, 3, 5, 8, ?','Addiere jeweils die letzten beiden Zahlen.',['13','dreizehn']],
+['Der Keller','Wie oft am Tag (24 Stunden) liegen Stunden- und Minutenzeiger einer Uhr genau übereinander?','In 12 Stunden passiert das 11-mal.',['22','zweiundzwanzig']],
+['Der Bahnhof','Ich habe einen Hals, aber keinen Kopf. Ich habe einen Bauch, aber keine Arme. Was bin ich?','Man trinkt daraus.',['flasche','eineflasche']],
+['Das Museum','Drei Gauner sind entweder Wahrheitssager oder Lügner.\nA sagt: B lügt.\nB sagt: C lügt.\nC sagt: A und B lügen.\nWer sagt die Wahrheit? (Buchstabe)','Nimm an, C spricht die Wahrheit, und suche den Widerspruch.',['b']],
+['Das Zirkuszelt','Was wird nasser, je mehr es trocknet?','Du benutzt es nach dem Baden.',['handtuch','dashandtuch','badetuch']],
+['Die Hutmacherei','Layton verlässt nie das Haus ohne sein Markenzeichen. Ordne die Buchstaben: T – U – H','Es sitzt auf seinem Kopf.',['hut','derhut']],
+['Die Werkstatt','Du zündest 7 Kerzen an. 3 davon gehen aus. Wie viele Kerzen bleiben am Ende übrig?','Die anderen brennen ab, bis nichts mehr da ist.',['3','drei']],
+['Der Dachboden','Was hat Zähne, aber beißt nie?','Man benutzt es morgens vor dem Spiegel.',['kamm','einkamm']],
+['Der Marktplatz','Was steigt jedes Jahr, fällt aber nie?','Es wird mit jedem Geburtstag mehr.',['alter','dasalter']],
+['Der Leuchtturm','Wie viel ist 5 + 5 × 5 − 5 ÷ 5 ?','Punkt vor Strich!',['29']],
+['Die Villa','Letzte Frage, Herr Professor! Wie viele Monate im Jahr haben 28 Tage?','Auch der Januar hat mindestens 28 Tage.',['12','zwoelf','alle']]
+];
+const S=[
+'Ein regnerischer Abend in London. Professor Layton und sein Lehrling Luke finden einen Brief ohne Absender: „Euer Gutschein ist verschwunden. Seinen Code habe ich in 16 Teile zerlegt und in der ganzen Stadt versteckt. Findet sie, wenn ihr könnt. – Der Maskierte Gentleman“. Die erste Spur führt in die Bibliothek, wo ein Buch aufgeschlagen auf dem Tisch liegt.',
+'„Professor, ein Mann im Zylinder war gerade hier!“, ruft Luke. Die Kellnerin zeigt auf einen Tisch, auf dem eine halb leere Teetasse steht. Darunter klemmt eine Notiz des Gentlemans.',
+'Die Spur führt zum Uhrturm, dessen Zeiger seit Jahren nicht mehr stimmen. Zwischen den Zahnrädern hat der Gentleman ein Stück Papier versteckt. Der Turmwächter murmelt etwas von einer Familienfehde.',
+'Nebel zieht durch den Hafen. Ein Schatten huscht hinter den Kisten davon, und am Poller flattert eine weitere Nachricht des Gentlemans. „Er ist uns immer einen Schritt voraus“, seufzt Luke.',
+'Zwischen riesigen Farnen und seltsamen Blüten steckt ein Schild im Boden. Der Gärtner schwört, er habe niemanden gesehen, aber auf dem Schild steht eine bekannte Handschrift.',
+'Durch das große Fernrohr entdeckt Luke ein Licht auf dem Dach gegenüber. Auf der Sternenkarte des Observatoriums hat jemand mit rotem Stift eine Botschaft hinterlassen.',
+'Ein modriger Keller tief unter der Stadt. Eine schwere Tür öffnet sich nur, wenn man die Frage der alten Wanduhr beantwortet. „Das riecht nach einer Falle“, flüstert Luke.',
+'„Der Zug des Gentlemans fährt in drei Minuten ab!“ Auf dem Bahnsteig steht ein einsames Gepäckstück mit einer Karte, adressiert an Professor Layton persönlich.',
+'Im Museum stehen drei verdächtige Aufseher vor einer leeren Vitrine. Layton hört ihnen aufmerksam zu. Einer von ihnen hat die Wahrheit gesagt, die anderen nicht.',
+'Im Zirkuszelt wirbeln Artisten durch die Manege. Ein Akrobat überreicht dem Professor wortlos einen Umschlag und verschwindet im Applaus.',
+'Der Hutmacher erschrickt, als er Layton sieht: „Der Gentleman war hier und hat Euch sehr genau studiert, Professor.“ Auf dem Tresen liegt ein Zettel mit einer Aufgabe für Euch.',
+'In der Werkstatt flackert Kerzenlicht, und überall liegen halbfertige Erfindungen. Der Gentleman hat hier offenbar seine Fallen gebaut. „Vorsicht, Professor!“',
+'Staub, Spinnweben und alte Truhen. In einer davon liegt ein Brief: „Ihr seid fast am Ziel. Aber noch nicht ganz.“ Luke bekommt eine Gänsehaut.',
+'Auf dem lauten Marktplatz feilscht Luke gerade um einen Apfel, als ein Händler ihm heimlich eine Notiz zusteckt. „Von einem Herrn mit Zylinder“, raunt er.',
+'Ein Sturm peitscht gegen den Leuchtturm. Der Lichtstrahl wandert über das Meer und bleibt an einer Villa auf der Klippe hängen. An der Tür hängt wieder ein Rätsel.',
+'Das Tor der Villa schwingt langsam auf. Im Salon sitzt eine Gestalt im Schatten, und eine vertraute Stimme sagt: „Ihr habt es weit gebracht, Professor. Nun die letzte Frage.“'
+];
+const norm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+const ld=()=>{try{return Math.min(16,+localStorage.getItem('layton')||0)}catch(e){return 0}};
+const sv=n=>{try{localStorage.setItem('layton',n)}catch(e){}};
+let i=ld(),s=0,showHint=false,wrong=0;
+const A=document.getElementById('a');
+function r(){
+  const n=i+s;
+  let h='<div class="row">'+[...CODE].map((c,k)=>'<span class="'+(k<n?'on':'')+'">'+(k<n?c:'?')+'</span>').join('')+'</div><div class="card">';
+  if(i>=16){
+    h+='<p class="loc">Fall gelöst</p><p class="st">Der Gentleman nimmt Zylinder und Maske ab. Dahinter steckt niemand, der Böses wollte, sondern jemand, der dir eine große Freude machen will. „Bravo, Herr Professor! Das war mein Geschenk an Euch.“</p><p>Der Fall ist gelöst, und der Gutschein ist gefunden. Der Code lautet:</p><div class="big">'+CODE+'</div><p class="msg" id="m"></p><button id="cp">Code kopieren</button>';
+  }else{
+    const q=P[i];
+    h+='<p class="loc">Station '+(i+1)+' von 16 · '+q[0]+'</p><p class="st">'+S[i]+'</p><p class="q">'+q[1]+'</p>';
+    if(s){h+='<p>Richtig! Du erhältst das Zeichen: <b style="font-size:1.4rem">'+CODE[i]+'</b></p><button id="nx">'+(i==15?'Zum Finale':'Weiter')+'</button>';}
+    else{
+      h+='<input id="in" autocomplete="off" autocapitalize="off" placeholder="Deine Lösung"><button id="ck">Prüfen</button>';
+      if(wrong>0||showHint)h+='<button class="alt" id="ht">💡 Hinweis</button>';
+      h+='<p class="msg" id="m">'+(showHint?'💡 '+q[2]:'')+'</p>';
+    }
+  }
+  A.innerHTML=h+'</div>';
+  const $=id=>document.getElementById(id);
+  if($('ck')){
+    const chk=()=>{
+      const v=norm($('in').value);
+      if(!v)return;
+      if(P[i][3].includes(v)){s=1;showHint=false;wrong=0;r();}
+      else{wrong++;showHint=false;$('m').textContent='Hm, das ist es nicht ganz. Denk noch einmal nach!';if(!$('ht')){const b=document.createElement('button');b.className='alt';b.id='ht';b.textContent='💡 Hinweis';b.onclick=hnt;$('ck').after(b);}}
+    };
+    const hnt=()=>{showHint=true;$('m').textContent='💡 '+P[i][2];};
+    $('ck').onclick=chk;
+    $('in').onkeydown=e=>{if(e.key==='Enter')chk();};
+    if($('ht'))$('ht').onclick=hnt;
+  }
+  if($('nx'))$('nx').onclick=()=>{i++;s=0;sv(i);r();window.scrollTo(0,0);};
+  if($('cp'))$('cp').onclick=()=>{
+    try{navigator.clipboard.writeText(CODE).then(()=>{$('m').textContent='Kopiert!';},()=>{$('m').textContent='Bitte den Code markieren und kopieren.';});}
+    catch(e){$('m').textContent='Bitte den Code markieren und kopieren.';}
+  };
+}
+document.getElementById('rs').onclick=()=>{i=0;s=0;wrong=0;showHint=false;sv(0);r();};
+r();
+</script>
+</body>
+</html>
